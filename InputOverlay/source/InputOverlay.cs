@@ -6,11 +6,11 @@ using System.Numerics;
 using System.Reflection;
 using System.Text.Json;
 using System.Threading.Tasks;
-using ImGuiNET;
+using Hexa.NET.ImGui;
 using RecompOne.Runtime;
 using RecompOne.Runtime.Events;
 using RecompOne.Runtime.Host;
-using RecompOne.Runtime.Host.Window;
+using RecompOne.UI;
 using RecompOne.Runtime.Hardware;
 using RecompOne.Runtime.Modding;
 using StbImageSharp;
@@ -161,7 +161,7 @@ public sealed class InputOverlayMod : IMod
         ImGui.TextDisabled(ImagesDirectory + Path.DirectorySeparatorChar + "joystick");
     }
 
-    private void DrawInputWindow()
+    private unsafe void DrawInputWindow()
     {
         try
         {
@@ -214,7 +214,7 @@ public sealed class InputOverlayMod : IMod
                 if (background != null && background.Id != 0)
                 {
                     drawList.AddImage(
-                        (nint)background.Id,
+                        new ImTextureRef(null, (ulong)background.Id),
                         cursorStart,
                         cursorStart + drawSize);
                 }
@@ -262,7 +262,7 @@ public sealed class InputOverlayMod : IMod
         DrawConfiguredInput(drawList, origin, folder, entry, scale, bgSize);
     }
 
-    private void DrawConfiguredInput(ImDrawListPtr drawList, Vector2 origin, string folder, InputConfig entry, float scale, Vector2 bgSize)
+    private unsafe void DrawConfiguredInput(ImDrawListPtr drawList, Vector2 origin, string folder, InputConfig entry, float scale, Vector2 bgSize)
     {
         if (string.IsNullOrWhiteSpace(entry.ImageName))
             return;
@@ -289,7 +289,7 @@ public sealed class InputOverlayMod : IMod
         Vector2 pos = origin + new Vector2(x, y);
         Vector2 end = pos + new Vector2(pressTexture.Width, pressTexture.Height);
 
-        drawList.AddImage((nint)pressTexture.Id, pos, end);
+        drawList.AddImage(new ImTextureRef(null, (ulong)pressTexture.Id), pos, end);
     }
 
     private TextureInfo? GetResizedBackgroundTexture(string relativePath, int targetWidth)

@@ -4,10 +4,10 @@ using System.IO;
 using System.Linq;
 using System.Text.Json;
 using System.Numerics;
-using ImGuiNET;
+using Hexa.NET.ImGui;
 using RecompOne.Runtime;
 using RecompOne.Runtime.Events;
-using RecompOne.Runtime.Host.Window;
+using RecompOne.UI;
 using RecompOne.Runtime.Memory;
 using RecompOne.Runtime.Modding;
 using Sotn;
@@ -174,9 +174,9 @@ public sealed class SplitTrackerMod : IMod
         {
             ImGui.Text("TIME");
 
-            ImGui.SetWindowFontScale(1.5f);
+            ImGui.PushFont(default, ImGui.GetFontSize() * 1.5f);
             ImGui.Text(currentFormattedTime);
-            ImGui.SetWindowFontScale(1.0f);
+            ImGui.PopFont();
 
             ImGui.SameLine();
             string buttonText = "Reset Timer";
